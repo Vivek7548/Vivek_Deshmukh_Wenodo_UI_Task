@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wenodo — Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <!-- ░░ LOADER ░░ -->
+    <div id="loader">
+        <div class="loader-inner">
+            <div class="loader-logo">w<span>e</span>nodo</div>
+            <div class="loader-bar">
+                <div class="loader-fill"></div>
+            </div>
+            <p class="loader-text">Loading your workspace...</p>
+        </div>
+    </div>
+
+    <!-- ░░ TOP NAVBAR ░░ -->
+    <nav class="top-nav" id="topNav">
+        <div class="nav-left">
+            <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+        <span></span><span></span><span></span>
+      </button>
+            <a class="nav-brand logo-brand" href="#" aria-label="Wenodo home">
+                <img src="assets/wenodo_logo.png" alt="Wenodo" />
+            </a>
+        </div>
+        <div class="nav-right">
+            <button class="icon-btn search-btn" title="Search"><i class="fa fa-search"></i></button>
+            <button class="icon-btn settings-btn" title="Settings"><i class="fa fa-gear"></i></button>
+            <button class="icon-btn help-btn" title="Help"><i class="fa fa-circle-question"></i></button>
+            <div class="nav-location">
+                <i class="fa fa-location-dot"></i>
+                <span>London</span>
+                <i class="fa fa-chevron-down"></i>
+            </div>
+            <div class="nav-avatar">
+                <div class="avatar-ring">
+                    <div class="avatar-initials">JB</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ░░ SIDEBAR ░░ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-profile">
+            <div class="sb-avatar">JB</div>
+            <div class="sb-info">
+                <p class="sb-name">Joe Bloggs</p>
+                <p class="sb-role">Programmer · IT</p>
+            </div>
+        </div>
+        <nav class="sb-nav">
+            <a href="#" class="sb-link active"><i class="fa fa-house"></i><span>Dashboard</span></a>
+            <a href="#" class="sb-link"><i class="fa fa-chart-line"></i><span>Analytics</span></a>
+            <a href="#" class="sb-link"><i class="fa fa-file-invoice"></i><span>Finance</span></a>
+            <a href="#" class="sb-link"><i class="fa fa-users"></i><span>People</span></a>
+            <a href="#" class="sb-link"><i class="fa fa-boxes-stacked"></i><span>Operations</span></a>
+            <a href="#" class="sb-link"><i class="fa fa-bell"></i><span>Reminders</span></a>
+            <a href="#" class="sb-link"><i class="fa fa-gear"></i><span>Settings</span></a>
+        </nav>
+        <div class="sb-footer">v2.4.1</div>
+    </aside>
+
+    <!-- ░░ MAIN WRAPPER ░░ -->
+    <div class="main-wrapper" id="mainWrapper">
+        <div class="dashboard-content">
+
+            <!-- ░░ ROW 1: Profile + Date + Events + Weather ░░ -->
+            <div class="row g-3 mb-3 fade-in-row fade-delay-1">
+
+                <!-- Profile Card -->
+                <div class="col-xl-2 col-lg-3 col-md-4 col-sm-6">
+                    <div class="card-glass profile-card h-100">
+                        <div class="profile-avatar-wrap">
+                            <div class="profile-avatar">JB</div>
+                            <div class="online-dot"></div>
+                        </div>
+                        <p class="profile-greeting">Welcome,</p>
+                        <h5 class="profile-name">Joe Bloggs</h5>
+                        <div class="profile-divider"></div>
+                        <div class="profile-meta">
+                            <div class="meta-item"><i class="fa fa-building"></i><span>IT</span></div>
+                            <div class="meta-item"><i class="fa fa-code"></i><span>Programmer</span></div>
+                            <div class="meta-item"><i class="fa fa-phone"></i><span>+61 847 3738 38</span></div>
+                            <div class="meta-item"><i class="fa fa-envelope"></i><span>malik@gmail.com</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Date Card -->
+                <div class="col-xl-2 col-lg-2 col-md-4 col-sm-6">
+                    <div class="card-glass date-card h-100">
+                        <p class="date-day">Monday</p>
+                        <div class="date-number" id="dateNumber">14</div>
+                        <p class="date-month">February</p>
+                        <div class="date-badge"><i class="fa fa-calendar-check"></i> Today</div>
+                    </div>
+                </div>
+
+                <!-- Events Card -->
+                <div class="col-xl-3 col-lg-4 col-md-4 col-sm-12">
+                    <div class="card-glass events-card h-100">
+                        <div class="card-header-row">
+                            <h6 class="card-title-sm">Upcoming Events</h6>
+                            <span class="badge-count">2</span>
+                        </div>
+                        <div class="event-item event-blue">
+                            <div class="event-dot blue"></div>
+                            <span>Event-001</span>
+                            <span class="event-time">9:00 AM</span>
+                        </div>
+                        <div class="event-item event-orange">
+                            <div class="event-dot orange"></div>
+                            <span>Event-001</span>
+                            <span class="event-time">2:00 PM</span>
+                        </div>
+                        <div class="whats-new">
+                            <p class="wn-label"><i class="fa fa-star"></i> Whats New!</p>
+                            <p class="wn-text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                            <p class="wn-text">Lorem Ipsum is simply dummy text of the printing and typesetting industry.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather Card -->
+                <div class="col-xl-3 col-lg-3 col-sm-12">
+                    <div class="card-weather h-100">
+                        <div class="weather-top">
+                            <div>
+                                <div class="weather-location"><i class="fa fa-location-dot"></i> London, UK (Monday)</div>
+                                <div class="weather-main-temp">24°</div>
+                                <div class="weather-feels">Feels like 10°</div>
+                            </div>
+                            <div class="weather-icon-wrap">
+                                <div class="weather-sun">☀️</div>
+                                <div class="weather-label">Sunny</div>
+                            </div>
+                        </div>
+                        <div class="weather-forecast">
+                            <div class="forecast-item">
+                                <span class="f-day">Tue</span>
+                                <span class="f-icon">⛅</span>
+                                <span class="f-temp">22° <small>10°</small></span>
+                            </div>
+                            <div class="forecast-item">
+                                <span class="f-day">Wed</span>
+                                <span class="f-icon">🌥</span>
+                                <span class="f-temp">18° <small>8°</small></span>
+                            </div>
+                            <div class="forecast-item">
+                                <span class="f-day">Thu</span>
+                                <span class="f-icon">🌧</span>
+                                <span class="f-temp">16° <small>12°</small></span>
+                            </div>
+                            <div class="forecast-item">
+                                <span class="f-day">Fri</span>
+                                <span class="f-icon">🌧</span>
+                                <span class="f-temp">14° <small>9°</small></span>
+                            </div>
+                            <div class="forecast-item">
+                                <span class="f-day">Sat</span>
+                                <span class="f-icon">⛅</span>
+                                <span class="f-temp">10° <small>5°</small></span>
+                            </div>
+                            <div class="forecast-item today-forecast">
+                                <span class="f-day">Sun</span>
+                                <span class="f-icon">☀️</span>
+                                <span class="f-temp">22° <small>4°</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reminders Card -->
+                <div class="col-xl-2 col-lg-12 col-sm-12">
+                    <div class="card-glass reminders-card h-100">
+                        <div class="card-header-row">
+                            <h6 class="card-title-sm"><i class="fa fa-bell"></i> Reminders</h6>
+                            <button class="btn-create">+ Create</button>
+                        </div>
+                        <div class="reminder-list">
+                            <div class="reminder-item done">
+                                <input type="checkbox" checked class="reminder-check" title="Mark Cashup Upload reminder" aria-label="Mark Cashup Upload reminder" />
+                                <span class="reminder-label">Cashup Upload</span>
+                                <span class="reminder-time"><i class="fa fa-clock"></i> Daily, 22:00</span>
+                            </div>
+                            <div class="reminder-item">
+                                <input type="checkbox" class="reminder-check" title="Mark Reminder xyz reminder" aria-label="Mark Reminder xyz reminder" />
+                                <span class="reminder-label">Reminder xyz</span>
+                                <span class="reminder-time"><i class="fa fa-clock"></i> Daily, 22:00</span>
+                            </div>
+                            <div class="reminder-item done">
+                                <input type="checkbox" checked class="reminder-check" title="Mark Cashup Upload reminder" aria-label="Mark Cashup Upload reminder" />
+                                <span class="reminder-label">Cashup Upload</span>
+                                <span class="reminder-time"><i class="fa fa-clock"></i> Daily, 22:00</span>
+                            </div>
+                            <div class="reminder-item done">
+                                <input type="checkbox" checked class="reminder-check" title="Mark Cashup Upload reminder" aria-label="Mark Cashup Upload reminder" />
+                                <span class="reminder-label">Cashup Upload</span>
+                                <span class="reminder-time"><i class="fa fa-clock"></i> Daily, 22:00</span>
+                            </div>
+                            <div class="reminder-item">
+                                <input type="checkbox" class="reminder-check" title="Mark Cashup Upload reminder" aria-label="Mark Cashup Upload reminder" />
+                                <span class="reminder-label">Cashup Upload</span>
+                                <span class="reminder-time"><i class="fa fa-clock"></i> Daily, 22:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- /row1 -->
+
+            <!-- ░░ ROW 2: Intelligent Finance + Operations Management ░░ -->
+            <div class="row g-3 mb-3 fade-in-row fade-delay-2">
+
+                <!-- Intelligent Finance (wide) -->
+                <div class="col-xl-5 col-lg-6 col-md-12">
+                    <div class="card-glass module-card section-card section-finance-primary h-100">
+                        <div class="module-header finance-header">
+                            <div class="module-icon-wrap finance-icon"><i class="fa fa-chart-pie"></i></div>
+                            <h6 class="module-title">Intelligent Finance</h6>
+                        </div>
+                        <div class="app-grid">
+                            <div class="app-item" data-tooltip="Accounting">
+                                <div class="app-icon icon-bg-accounting"><i class="fa fa-calculator"></i></div>
+                                <span>ACCOUNTING</span>
+                            </div>
+                            <div class="app-item" data-tooltip="E-Invoicing">
+                                <div class="app-icon icon-bg-einvoicing"><i class="fa fa-file-invoice"></i></div>
+                                <span>E-INVOICING</span>
+                            </div>
+                            <div class="app-item" data-tooltip="Payment List">
+                                <div class="app-icon icon-bg-payment-list"><i class="fa fa-list-check"></i></div>
+                                <span>PAYMENT LIST</span>
+                            </div>
+                            <div class="app-item" data-tooltip="Payment">
+                                <div class="app-icon icon-bg-payment"><i class="fa fa-credit-card"></i></div>
+                                <span>PAYMENT</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Operations Management -->
+                <div class="col-xl-5 col-lg-6 col-md-12">
+                    <div class="card-glass module-card section-card section-operations h-100">
+                        <div class="module-header ops-header">
+                            <div class="module-icon-wrap ops-icon"><i class="fa fa-gears"></i></div>
+                            <h6 class="module-title">Operations Management</h6>
+                        </div>
+                        <div class="app-grid">
+                            <div class="app-item" data-tooltip="Cashup">
+                                <div class="app-icon icon-bg-cashup"><i class="fa fa-cash-register"></i></div>
+                                <span>CASHUP</span>
+                            </div>
+                            <div class="app-item" data-tooltip="Inventory">
+                                <div class="app-icon icon-bg-inventory"><i class="fa fa-boxes-stacked"></i></div>
+                                <span>INVENTORY</span>
+                            </div>
+                            <div class="app-item" data-tooltip="Vendor Onboarding">
+                                <div class="app-icon icon-bg-vendor"><i class="fa fa-user-plus"></i></div>
+                                <span>VENDOR ONBOARDING</span>
+                            </div>
+                            <div class="app-item" data-tooltip="P2P">
+                                <div class="app-icon icon-bg-p2p"><i class="fa fa-arrows-left-right"></i></div>
+                                <span>P2P</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Worklist -->
+                <div class="col-xl-2 col-lg-12 col-md-12">
+                    <div class="card-glass worklist-card h-100">
+                        <div class="card-header-row">
+                            <h6 class="card-title-sm"><i class="fa fa-clipboard-list"></i> Worklist</h6>
+                        </div>
+                        <div class="worklist-items">
+                            <div class="worklist-item" onclick="toggleWorklist(this)">
+                                <div class="wl-left">
+                                    <i class="fa fa-chevron-down wl-arrow"></i>
+                                    <span>Budget Upload</span>
+                                </div>
+                                <span class="wl-badge blue">2</span>
+                            </div>
+                            <div class="worklist-item" onclick="toggleWorklist(this)">
+                                <div class="wl-left">
+                                    <i class="fa fa-chevron-down wl-arrow"></i>
+                                    <span>Budget Upload</span>
+                                </div>
+                                <span class="wl-badge blue">2</span>
+                            </div>
+                            <div class="worklist-item" onclick="toggleWorklist(this)">
+                                <div class="wl-left">
+                                    <i class="fa fa-chevron-down wl-arrow"></i>
+                                    <span>Budget Upload</span>
+                                </div>
+                                <span class="wl-badge orange">1</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- /row2 -->
+
+            <!-- ░░ ROW 3: Four module cards ░░ -->
+            <div class="row g-3 mb-3 fade-in-row fade-delay-3">
+
+                <!-- Intelligent Finance (small) -->
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
+                    <div class="card-glass module-card section-card section-finance-support h-100">
+                        <div class="module-header help-header">
+                            <div class="module-icon-wrap help-icon"><i class="fa fa-lightbulb"></i></div>
+                            <h6 class="module-title">Intelligent Finance</h6>
+                        </div>
+                        <div class="app-grid app-grid-sm">
+                            <div class="app-item" data-tooltip="Walkthrough">
+                                <div class="app-icon icon-bg-walkthrough"><i class="fa fa-paper-plane"></i></div>
+                                <span>WALKTHROUGH</span>
+                            </div>
+                            <div class="app-item" data-tooltip="FAQ">
+                                <div class="app-icon icon-bg-faq"><i class="fa fa-circle-question"></i></div>
+                                <span>FAQ</span>
+                            </div>
+                            <div class="app-item" data-tooltip="Videos">
+                                <div class="app-icon icon-bg-videos"><i class="fa fa-video"></i></div>
+                                <span>VIDEOS</span>
+                            </div>
+                            <div class="app-item" data-tooltip="SOP">
+                                <div class="app-icon icon-bg-sop"><i class="fa fa-clipboard-list"></i></div>
+                                <span>SOP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics -->
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
+                    <div class="card-glass module-card section-card section-analytics h-100">
+                        <div class="module-header analytics-header">
+                            <div class="module-icon-wrap analytics-icon"><i class="fa fa-chart-bar"></i></div>
+                            <h6 class="module-title">Analytics</h6>
+                        </div>
+                        <div class="app-grid app-grid-sm">
+                            <div class="app-item" data-tooltip="Power Insight">
+                                <div class="app-icon icon-bg-power-insight"><i class="fa fa-bolt"></i></div>
+                                <span>POWER INSIGHT</span>
+                            </div>
+                            <div class="app-item" data-tooltip="Data Upload">
+                                <div class="app-icon icon-bg-data-upload"><i class="fa fa-upload"></i></div>
+                                <span>DATA UPLOAD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- People Management -->
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
+                    <div class="card-glass module-card section-card section-people h-100">
+                        <div class="module-header people-header">
+                            <div class="module-icon-wrap people-icon"><i class="fa fa-users"></i></div>
+                            <h6 class="module-title">People Management</h6>
+                        </div>
+                        <div class="app-grid app-grid-sm">
+                            <div class="app-item rota-card" data-tooltip="Rota">
+                                <div class="app-icon icon-bg-rota"><i class="fa fa-calendar-days"></i></div>
+                                <span>ROTA</span>
+                            </div>
+                            <div class="app-item payroll-card" data-tooltip="Payroll">
+                                <div class="app-icon icon-bg-payroll"><i class="fa fa-money-check-dollar"></i></div>
+                                <span>PAYROLL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Utilities -->
+                <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12">
+                    <div class="card-glass module-card section-card section-utilities h-100">
+                        <div class="module-header utils-header">
+                            <div class="module-icon-wrap utils-icon"><i class="fa fa-wrench"></i></div>
+                            <h6 class="module-title">Utilities</h6>
+                        </div>
+                        <div class="app-grid app-grid-sm">
+                            <div class="app-item" data-tooltip="Wefyle">
+                                <div class="app-icon icon-bg-wefyle"><i class="fa fa-file-export"></i></div>
+                                <span>WEFYLE</span>
+                            </div>
+                            <div class="app-item" data-tooltip="Admin">
+                                <div class="app-icon icon-bg-admin"><i class="fa fa-user-shield"></i></div>
+                                <span>ADMIN</span>
+                            </div>
+                            <div class="app-item" data-tooltip="Contact">
+                                <div class="app-icon icon-bg-contact"><i class="fa fa-address-book"></i></div>
+                                <span>CONTACT</span>
+                            </div>
+                            <div class="app-item" data-tooltip="Mobile Apps">
+                                <div class="app-icon icon-bg-mobile-apps"><i class="fa fa-mobile-screen"></i></div>
+                                <span>MOBILE APPS</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- /row3 -->
+
+        </div>
+        <!-- /dashboard-content -->
+
+        <!-- ░░ FOOTER ░░ -->
+        <footer class="dash-footer">
+            <span>Powered by <strong class="brand-footer brand-footer-logo"><img src="assets/wenodo_logo.png" alt="Wenodo" /></strong>
+            </span>
+            <div>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Contact</a>
+            </div>
+        </footer>
+    </div>
+    <!-- /main-wrapper -->
+
+    <!-- Tooltip -->
+    <div class="custom-tooltip" id="customTooltip"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
